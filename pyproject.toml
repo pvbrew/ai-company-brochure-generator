@@ -1,0 +1,25 @@
+[project]
+name = "brochure"
+version = "0.1.0"
+description = "CLI which scrapes a company website and writes a marketing brochure with an LLM"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.25.0",
+    "beautifulsoup4>=4.15.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
