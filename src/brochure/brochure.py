@@ -34,7 +34,7 @@ Here are the contents of its landing page and other relevant pages;
 use this information to build a short brochure of the company in markdown without code blocks.\n\n
 """
     user_prompt += fetch_page_and_all_relevant_links(url, fetch, select)
-    return user_prompt[:5_000]  # Truncate if more than 5,000 characters
+    return user_prompt
 
 
 def stream_brochure(

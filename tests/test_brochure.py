@@ -58,13 +58,16 @@ def test_each_page_is_cut_to_the_per_page_limit():
     assert result.count("y") == MAX_CHARS_PER_PAGE
 
 
-def test_whole_prompt_is_cut_to_5000_characters():
+def test_a_long_landing_page_does_not_crowd_out_linked_pages():
     def long_fetch(url):
-        return Page(url, "Acme", "x" * 10_000, [])
+        text = "x" * 10_000 if url == URL else "Founded in 1949"
+        return Page(url, "Acme", text, [])
 
-    prompt = get_brochure_user_prompt("Acme", URL, long_fetch, lambda page: [])
+    prompt = get_brochure_user_prompt(
+        "Acme", URL, long_fetch, lambda page: [Link(type="about", url=ABOUT)]
+    )
 
-    assert len(prompt) == 5_000
+    assert "### Link: about\nFounded in 1949" in prompt
 
 
 def test_fails_when_the_landing_page_cannot_be_loaded():
