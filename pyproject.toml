@@ -1,6 +1,6 @@
 [project]
 name = "brochure"
-version = "1.0.0"
+version = "1.1.0"
 description = "CLI which scrapes a company website and writes a marketing brochure with an LLM"
 readme = "README.md"
 requires-python = ">=3.13"
