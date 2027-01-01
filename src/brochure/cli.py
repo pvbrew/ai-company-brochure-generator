@@ -9,6 +9,13 @@ from dotenv import find_dotenv, load_dotenv
 from brochure.brochure import stream_brochure
 from brochure.llm import LLMError
 
+EXPECTED_ERRORS = (
+    requests.RequestException,
+    anthropic.AnthropicError,
+    pydantic.ValidationError,
+    LLMError,
+)
+
 
 def main(argv=None, stream=stream_brochure) -> int:
     parser = argparse.ArgumentParser(
@@ -24,12 +31,7 @@ def main(argv=None, stream=stream_brochure) -> int:
         for chunk in stream(args.company, args.url):
             print(chunk, end="", flush=True)
         print()
-    except (
-        requests.RequestException,
-        anthropic.AnthropicError,
-        pydantic.ValidationError,
-        LLMError,
-    ) as error:
+    except EXPECTED_ERRORS as error:
         print(f"\nError: {error}", file=sys.stderr)
         return 1
     except TypeError as error:
