@@ -1,13 +1,13 @@
 # AI Company Brochure Generator
 
-A command-line tool which writes a short company brochure from the company's website.
+A command-line tool and web page which write a short company brochure from the company's website.
 
 ## What it does
 
 1. Scrapes the landing page with `requests` and BeautifulSoup.
 2. Asks Claude which of its links are useful for a brochure, such as About or Careers pages. The reply follows a JSON schema and is validated with Pydantic.
 3. Reads those pages, skipping any that fail to load.
-4. Streams a Markdown brochure to the terminal, aimed at customers, investors and recruits.
+4. Streams a Markdown brochure to the terminal or the web page, aimed at customers, investors and recruits.
 
 ## Example
 
@@ -72,13 +72,25 @@ To save the brochure to a file:
 uv run python -m brochure "Company name" https://example.com > brochure.md
 ```
 
+## Web page
+
+There is also a small web page, built with Gradio. Gradio is an optional dependency, so install and run it with:
+
+```bash
+uv run --extra ui python -m brochure.app
+```
+
+Then open the local address it prints, usually `http://127.0.0.1:7860`. Each brochure makes billed API calls.
+
+![Web page showing the company name and URL fields with a generated brochure](docs/img.png)
+
 ## Tests
 
 ```bash
-uv run pytest
+uv run --extra ui pytest
 ```
 
-The tests use fakes in place of the model and the websites, so they need no API key or network.
+The tests use fakes in place of the model and the websites, so they need no API key or network. Without the `ui` extra, the web page test is skipped.
 
 ## Limitations
 
@@ -88,7 +100,7 @@ The tests use fakes in place of the model and the websites, so they need no API 
 
 ## Notes
 
-This project started from the company brochure exercise in Ed Donner's LLM engineering course on Udemy. It has its own web scraper, is organised as a package with a command-line interface, and has a test suite.
+This project started from the company brochure exercise in Ed Donner's LLM engineering course on Udemy. It has its own web scraper, is organised as a package with a command-line interface and a web page, and has a test suite.
 
 ## Licence
 
